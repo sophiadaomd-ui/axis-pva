@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis by PVA — Figure Skating Scoring, Elements & Jump Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header with Axis Brand, Motto & PVA Logo -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#calculator" class="brand" id="brandHome" aria-label="Axis by PVA Home">
+        <div class="brand-logo-wrap" title="PVA — Purpose, Vision, Action">
+          <img src="assets/pva-logo-blue.png" alt="PVA Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-name-row">
+            <span class="brand-name">AXIS</span>
+            <span class="brand-by-pva">by PVA</span>
+          </div>
+          <span class="brand-motto">We don&rsquo;t excel, we axel.</span>
+        </div>
+      </a>
+
+      <nav class="tab-nav" role="tablist" aria-label="Axis categories">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="calculator" id="tab-calculator">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <line x1="8" y1="6" x2="16" y2="6" />
+            <line x1="8" y1="10" x2="8" y2="10.01" />
+            <line x1="12" y1="10" x2="12" y2="10.01" />
+            <line x1="16" y1="10" x2="16" y2="10.01" />
+            <line x1="8" y1="14" x2="8" y2="14.01" />
+            <line x1="12" y1="14" x2="12" y2="14.01" />
+            <line x1="16" y1="14" x2="16" y2="14.01" />
+            <line x1="8" y1="18" x2="16" y2="18" />
+          </svg>
+          <span>Score Calculator</span>
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="elements" id="tab-elements">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <line x1="8" y1="7" x2="16" y2="7" />
+            <line x1="8" y1="11" x2="14" y2="11" />
+          </svg>
+          <span>Elements Guide</span>
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="diagrams" id="tab-diagrams">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19h18" />
+            <path d="M4 19C7 7 17 7 20 19" />
+            <circle cx="12" cy="9" r="2" />
+          </svg>
+          <span>Jump Diagrams</span>
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="scoring" id="tab-scoring">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>Rules &amp; About Axis</span>
+        </button>
+      </nav>
+
+      <div class="header-pva-pill" title="PVA stands for Purpose, Vision, Action">
+        <span class="pva-acronym">PVA</span>
+        <span class="pva-meaning">Purpose · Vision · Action</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Brand Motto Strip -->
+  <div class="brand-banner">
+    <div class="brand-banner-inner">
+      <div class="banner-left">
+        <span class="banner-chip">AXIS PERFORMANCE SKATES</span>
+        <span class="banner-motto-quote">&ldquo;We don&rsquo;t excel, we axel.&rdquo;</span>
+      </div>
+      <div class="banner-right">
+        <span class="banner-pva-text">A <strong>PVA</strong> Brand — <em>Purpose · Vision · Action</em></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: INTERACTIVE ISU SCALE OF VALUES (SOV) CALCULATOR      -->
+    <!-- ============================================================ -->
+    <section class="tab-panel active" id="panel-calculator" role="tabpanel" aria-labelledby="tab-calculator">
+      <div class="calc-card surface-card">
+        <div class="calc-card-header">
+          <div class="calc-title-group">
+            <div class="calc-icon-badge" aria-hidden="true">
+              <img src="assets/pva-logo-blue.png" alt="" class="mini-pva-icon" />
+            </div>
+            <div>
+              <h1 class="calc-title">Interactive ISU Scale of Values (SOV) Calculator</h1>
+              <p class="calc-subtitle">Calculate technical element scores with real-time base values, second-half bonus, under-rotation calls, and panel GOE.</p>
+            </div>
+          </div>
+          <span class="rules-pill">Current ISU SOV Rules</span>
+        </div>
+
+        <div class="calc-divider"></div>
+
+        <div class="calc-grid">
+          <!-- Left Inputs Column -->
+          <div class="calc-inputs">
+            <div class="input-row-2">
+              <div class="field-group">
+                <label class="field-label" for="calcCategory">ELEMENT CATEGORY</label>
+                <div class="select-wrap">
+                  <select id="calcCategory" class="field-select">
+                    <option value="jump">Jump Element (Axel, Lutz, Flip...)</option>
+                    <option value="combo">Jump Combination / Sequence</option>
+                    <option value="spin">Spin Element (CCoSp, LSp, FSSp...)</option>
+                    <option value="step">Step &amp; Choreographic Sequences</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="calcElement">SPECIFIC ELEMENT</label>
+                <div class="select-wrap">
+                  <select id="calcElement" class="field-select"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-row-2">
+              <div class="field-group">
+                <label class="field-label" for="calcLevel" id="calcLevelLabel">ROTATION / SPIN LEVEL</label>
+                <div class="select-wrap">
+                  <select id="calcLevel" class="field-select"></select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="calcCall">TECHNICAL PANEL CALL</label>
+                <div class="select-wrap">
+                  <select id="calcCall" class="field-select"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Second Half Bonus Checkbox Card -->
+            <label class="bonus-box" id="secondHalfWrap">
+              <input type="checkbox" id="calcSecondHalf" class="bonus-checkbox" />
+              <span class="bonus-text">
+                <strong>Second Half Bonus (+10% × BV):</strong> Element performed in the final half of the program.
+              </span>
+            </label>
+
+            <!-- Grade of Execution (GOE) Slider Card -->
+            <div class="goe-box">
+              <div class="goe-header">
+                <label class="field-label" for="calcGoe">GRADE OF EXECUTION (GOE):</label>
+                <span class="goe-readout" id="goeReadout">0</span>
+              </div>
+              <div class="slider-container">
+                <input type="range" id="calcGoe" class="pva-slider goe-slider" min="-5" max="5" step="1" value="0" />
+              </div>
+              <div class="goe-scale-labels">
+                <span>-5 (Severe Fall/Popped)</span>
+                <span>0 (Average)</span>
+                <span>+5 (Exceptional Flow &amp; Height)</span>
+              </div>
+            </div>
+
+            <!-- Fall Deduction optional toggle + Add to Program button -->
+            <div class="calc-actions-bar">
+              <label class="inline-check">
+                <input type="checkbox" id="calcFall" />
+                <span>Include Fall Deduction (-1.00 pt)</span>
+              </label>
+              <div class="action-buttons">
+                <button type="button" class="btn-secondary" id="btnInspectDiagram">
+                  View Jump Diagram
+                </button>
+                <button type="button" class="btn-primary" id="btnAddToSheet">
+                  + Add to Program Sheet
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Score Breakdown Card -->
+          <aside class="breakdown-panel" aria-live="polite">
+            <div class="breakdown-top">
+              <span class="breakdown-eyebrow">LIVE SCORE BREAKDOWN</span>
+              <span class="code-chip" id="breakdownCodeChip">3A</span>
+            </div>
+
+            <div class="breakdown-rows">
+              <div class="breakdown-row">
+                <span class="breakdown-key">Base Value (BV):</span>
+                <span class="breakdown-val strong" id="outBV">8.00</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-key">Second Half Bonus:</span>
+                <span class="breakdown-val bonus" id="outBonus">0.00</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-key">GOE Adjustment:</span>
+                <span class="breakdown-val goe" id="outGOE">+0.00</span>
+              </div>
+              <div class="breakdown-row hidden" id="rowDeduction">
+                <span class="breakdown-key">Fall Deduction:</span>
+                <span class="breakdown-val neg" id="outDeduction">-1.00</span>
+              </div>
+            </div>
+
+            <div class="breakdown-divider"></div>
+
+            <div class="breakdown-total-block">
+              <span class="total-label">Total Element Score (TES):</span>
+              <div class="total-figure">
+                <span id="outTES">8.00</span>
+                <span class="total-unit">pts</span>
+              </div>
+              <p class="formula-line" id="outFormula">3A: Base (8.00) + GOE (0.00) = 8.00 pts</p>
+            </div>
+
+            <div class="call-note hidden" id="callNote"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Program Sheet Builder Card -->
+      <div class="program-card surface-card">
+        <div class="program-header">
+          <div>
+            <h2 class="section-heading">Axis Program Sheet Builder</h2>
+            <p class="section-sub">Stack multiple elements from the calculator above to estimate your full Short Program or Free Skate Technical Element Score (TES).</p>
+          </div>
+          <div class="program-presets">
+            <button type="button" class="chip-btn" data-preset="women-sp">Load Women's SP</button>
+            <button type="button" class="chip-btn" data-preset="men-fs">Load Men's FS</button>
+            <button type="button" class="chip-btn danger" id="btnClearSheet">Clear Sheet</button>
+          </div>
+        </div>
+
+        <div class="program-table-wrap">
+          <table class="program-table" id="programTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Element</th>
+                <th>Code</th>
+                <th>Base Value</th>
+                <th>2nd Half</th>
+                <th>GOE</th>
+                <th>Score</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="programTableBody"></tbody>
+          </table>
+          <div class="empty-sheet" id="emptySheetMsg">
+            No elements added yet. Configure an element above and click <strong>+ Add to Program Sheet</strong>, or load a sample program!
+          </div>
+        </div>
+
+        <div class="program-summary-bar">
+          <div class="summary-stat">
+            <span class="stat-label">Elements</span>
+            <span class="stat-value" id="sheetCount">0</span>
+          </div>
+          <div class="summary-stat">
+            <span class="stat-label">Total Base Value</span>
+            <span class="stat-value" id="sheetTotalBV">0.00</span>
+          </div>
+          <div class="summary-stat">
+            <span class="stat-label">Total GOE</span>
+            <span class="stat-value" id="sheetTotalGOE">+0.00</span>
+          </div>
+          <div class="summary-stat highlight">
+            <span class="stat-label">Program TES Total</span>
+            <span class="stat-value" id="sheetTotalTES">0.00 pts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: ELEMENTS GUIDE (JUMPS, SPINS, STEP SEQUENCES)         -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="panel-elements" role="tabpanel" aria-labelledby="tab-elements">
+      <div class="elements-top-bar">
+        <div>
+          <h1 class="page-title">Figure Skating Elements Library</h1>
+          <p class="page-subtitle">Explore takeoff edges, technical coaching cues, and official ISU Base Values. Click any Base Value box to load it into the calculator.</p>
+        </div>
+        <div class="elements-controls">
+          <div class="filter-pills" role="group" aria-label="Filter elements">
+            <button class="filter-pill active" data-filter="all-jumps">All Jumps</button>
+            <button class="filter-pill" data-filter="edge">Edge Jumps</button>
+            <button class="filter-pill" data-filter="toe">Toe Pick Jumps</button>
+            <button class="filter-pill" data-filter="spins">Spins</button>
+            <button class="filter-pill" data-filter="steps">Steps &amp; Choreo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="elements-grid" id="elementsGrid"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: INTERACTIVE JUMP DIAGRAMS & BIOMECHANICS LAB          -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="panel-diagrams" role="tabpanel" aria-labelledby="tab-diagrams">
+      <div class="diagram-page-header">
+        <div>
+          <h1 class="page-title">Axis Ice-Scope Jump Diagram</h1>
+          <p class="page-subtitle">Scroll the bars on the side to adjust <strong>Maximum Height</strong> and <strong>Jump Length</strong> and watch the live parabolic arc curtain, skater height, and flight physics update in real time.</p>
+        </div>
+        <div class="jump-quick-presets" id="jumpPresetBar"></div>
+      </div>
+
+      <div class="diagram-workspace">
+        <!-- LEFT SIDEBAR: Scroll / Slider Bars for Length & Maximum Height -->
+        <aside class="diagram-sidebar surface-card">
+          <div class="sidebar-header">
+            <span class="sidebar-kicker">JUMP CONTROLS</span>
+            <span class="sidebar-jump-badge" id="diagJumpBadge">4F · Quad Flip</span>
+          </div>
+
+          <!-- Jump Type Selector -->
+          <div class="sidebar-field">
+            <label class="field-label" for="diagJumpSelect">JUMP ELEMENT</label>
+            <div class="select-wrap">
+              <select id="diagJumpSelect" class="field-select">
+                <option value="F">Flip (F) — Toe Pick Jump</option>
+                <option value="A">Axel (A) — Edge Jump</option>
+                <option value="Lz">Lutz (Lz) — Toe Pick Jump</option>
+                <option value="Lo">Loop (Lo) — Edge Jump</option>
+                <option value="S">Salchow (S) — Edge Jump</option>
+                <option value="T">Toe Loop (T) — Toe Pick Jump</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sidebar-field">
+            <label class="field-label">ROTATIONS</label>
+            <div class="rot-segmented" id="diagRotButtons">
+              <button type="button" class="rot-btn" data-rot="1">1×</button>
+              <button type="button" class="rot-btn" data-rot="2">2×</button>
+              <button type="button" class="rot-btn" data-rot="3">3×</button>
+              <button type="button" class="rot-btn active" data-rot="4">4×</button>
+            </div>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <!-- SIDE BAR SLIDER 1: MAXIMUM HEIGHT -->
+          <div class="param-control-card">
+            <div class="param-top">
+              <label class="param-label" for="sliderHeight">
+                <span class="param-dot height-dot"></span>
+                Maximum Height
+              </label>
+              <div class="param-value-group">
+                <span class="param-value" id="valHeightCm">68 cm</span>
+                <span class="param-sub" id="valHeightIn">26.8 in</span>
+              </div>
+            </div>
+            <div class="side-slider-row">
+              <button type="button" class="step-btn" id="btnHeightDown" aria-label="Decrease height">−</button>
+              <input type="range" id="sliderHeight" class="pva-slider height-slider" min="20" max="100" step="1" value="68" />
+              <button type="button" class="step-btn" id="btnHeightUp" aria-label="Increase height">+</button>
+            </div>
+            <div class="slider-bounds">
+              <span>20 cm</span>
+              <span>60 cm</span>
+              <span>100 cm</span>
+            </div>
+          </div>
+
+          <!-- SIDE BAR SLIDER 2: JUMP LENGTH -->
+          <div class="param-control-card">
+            <div class="param-top">
+              <label class="param-label" for="sliderLength">
+                <span class="param-dot length-dot"></span>
+                Jump Length
+              </label>
+              <div class="param-value-group">
+                <span class="param-value" id="valLengthM">3.35 m</span>
+                <span class="param-sub" id="valLengthFt">11.0 ft</span>
+              </div>
+            </div>
+            <div class="side-slider-row">
+              <button type="button" class="step-btn" id="btnLengthDown" aria-label="Decrease length">−</button>
+              <input type="range" id="sliderLength" class="pva-slider length-slider" min="1.0" max="4.5" step="0.05" value="3.35" />
+              <button type="button" class="step-btn" id="btnLengthUp" aria-label="Increase length">+</button>
+            </div>
+            <div class="slider-bounds">
+              <span>1.0 m</span>
+              <span>2.75 m</span>
+              <span>4.5 m</span>
+            </div>
+          </div>
+
+          <!-- Flight Phase Scrubber (8 Positions: 1/8 to 8/8) & Animation Speed Bar -->
+          <div class="param-control-card compact">
+            <div class="param-top">
+              <label class="param-label" for="sliderPhase">Flight Progress</label>
+              <span class="param-value mono" id="valPhasePct">5/8 · Apex Air Position</span>
+            </div>
+            <input type="range" id="sliderPhase" class="pva-slider phase-slider" min="0" max="100" step="0.5" value="52" />
+            <div class="pose-segments" id="poseSegments" role="group" aria-label="Jump 1/8 phases">
+              <button type="button" class="pose-seg-btn" data-seg="0">1/8</button>
+              <button type="button" class="pose-seg-btn" data-seg="1">2/8</button>
+              <button type="button" class="pose-seg-btn" data-seg="2">3/8</button>
+              <button type="button" class="pose-seg-btn" data-seg="3">4/8</button>
+              <button type="button" class="pose-seg-btn active" data-seg="4">5/8</button>
+              <button type="button" class="pose-seg-btn" data-seg="5">6/8</button>
+              <button type="button" class="pose-seg-btn" data-seg="6">7/8</button>
+              <button type="button" class="pose-seg-btn" data-seg="7">8/8</button>
+            </div>
+
+            <div class="speed-control-block">
+              <div class="param-top">
+                <label class="param-label speed-label" for="sliderSpeed">
+                  <span class="param-dot speed-dot"></span>
+                  Animation Speed
+                </label>
+                <div class="param-value-group">
+                  <span class="param-value mono" id="valSpeed">0.40×</span>
+                  <span class="param-sub" id="valAnimDur">1.86 s</span>
+                </div>
+              </div>
+              <input type="range" id="sliderSpeed" class="pva-slider speed-slider" min="0.25" max="1.0" step="0.05" value="0.40" />
+              <div class="slider-bounds">
+                <span>0.25× (Slow)</span>
+                <span>0.50×</span>
+                <span>0.75×</span>
+                <span>1.0× (Real)</span>
+              </div>
+            </div>
+
+            <div class="playback-controls single">
+              <button type="button" class="btn-primary play-btn" id="btnPlayJump">
+                <span id="playBtnIcon">▶</span>
+                <span id="playBtnText">Animate Jump</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Display Options -->
+          <div class="diagram-toggles">
+            <label class="toggle-item">
+              <input type="checkbox" id="toggleFullArc" checked />
+              <span>Show Full Projected Landing Arc</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggleStrobe" checked />
+              <span>Show Motion Trail (Stroboscope)</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggleVectors" checked />
+              <span>Show Height &amp; Length Guides</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- RIGHT MAIN STAGE: Broadcast Ice-Scope Jump Diagram + Telemetry + Ice Track -->
+        <div class="diagram-stage-col">
+          <div class="diagram-canvas-card surface-card">
+            <div class="canvas-topbar">
+              <div class="canvas-title-wrap">
+                <span class="canvas-tag" id="canvasJumpTypeTag">TOE PICK JUMP</span>
+                <h2 class="canvas-title" id="canvasJumpHeading">Quad Flip (4F) — Ice-Scope Trajectory</h2>
+              </div>
+              <div class="canvas-watermark">
+                <img src="assets/pva-logo-blue.png" alt="PVA" class="watermark-logo" />
+                <span>AXIS · Ice-Scope</span>
+              </div>
+            </div>
+
+            <!-- Interactive Diagram Container -->
+            <div class="diagram-svg-shell" id="diagramShell">
+              <svg id="jumpDiagramSvg" viewBox="0 0 820 435" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive Figure Skating Jump Diagram">
+                <defs>
+                  <!-- Arena backdrop gradient -->
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F6FAFF" />
+                    <stop offset="76%" stop-color="#EAF3FC" />
+                    <stop offset="100%" stop-color="#DFECFA" />
+                  </linearGradient>
+                  <!-- Ice surface gradient -->
+                  <linearGradient id="iceGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D6E9F8" />
+                    <stop offset="38%" stop-color="#EBF5FD" />
+                    <stop offset="100%" stop-color="#C8E0F4" />
+                  </linearGradient>
+                  <!-- Broadcast Ice-Scope Curtain Gradient (Cyan -> Ice Blue -> Violet, matching reference!) -->
+                  <linearGradient id="curtainGrad" x1="0" y1="1" x2="0.85" y2="0">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
+                    <stop offset="45%" stop-color="#6185B4" stop-opacity="0.52" />
+                    <stop offset="82%" stop-color="#7C5CBF" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#8B46B5" stop-opacity="0.86" />
+                  </linearGradient>
+                  <!-- Projected remaining parabola fill -->
+                  <linearGradient id="projectedFillGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6185B4" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#6185B4" stop-opacity="0.02" />
+                  </linearGradient>
+                  <!-- Curtain top ridge stroke gradient -->
+                  <linearGradient id="ridgeStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="50%" stop-color="#6366F1" />
+                    <stop offset="100%" stop-color="#8B46B5" />
+                  </linearGradient>
+                  <!-- Arrowhead markers -->
+                  <marker id="arrowBlueStart" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">
+                    <path d="M8,1 L1,4 L8,7 Z" fill="#0E5A7A" />
+                  </marker>
+                  <marker id="arrowBlueEnd" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                    <path d="M0,1 L7,4 L0,7 Z" fill="#0E5A7A" />
+                  </marker>
+                  <marker id="arrowVioletStart" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">
+                    <path d="M8,1 L1,4 L8,7 Z" fill="#7C3AED" />
+                  </marker>
+                  <marker id="arrowVioletEnd" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                    <path d="M0,1 L7,4 L0,7 Z" fill="#7C3AED" />
+                  </marker>
+                  <filter id="skaterGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1E3A5F" flood-opacity="0.22" />
+                  </filter>
+                </defs>
+
+                <!-- Rink Backdrop -->
+                <rect x="64" y="20" width="730" height="330" rx="12" fill="url(#skyGrad)" stroke="#D6E6F4" stroke-width="1" />
+
+                <!-- Rink Dasher Board Accent Strip -->
+                <rect x="65" y="295" width="728" height="46" fill="#FFFFFF" fill-opacity="0.65" />
+                <line x1="65" y1="295" x2="793" y2="295" stroke="#CBDFF2" stroke-width="1.2" />
+                <rect x="65" y="339" width="728" height="9" fill="#6185B4" fill-opacity="0.32" />
+                <text x="112" y="324" class="board-brand-text">AXIS</text>
+                <text x="200" y="323" class="board-motto-text">WE DON'T EXCEL, WE AXEL</text>
+                <text x="688" y="324" class="board-brand-text">PVA</text>
+
+                <!-- Dynamic Gridlines Layer -->
+                <g id="svgGridLayer"></g>
+
+                <!-- Ice Surface Band -->
+                <rect x="64" y="348" width="730" height="34" fill="url(#iceGrad)" stroke="#BCD9EE" stroke-width="1" />
+                <line x1="64" y1="348" x2="794" y2="348" stroke="#5A7FB0" stroke-width="2.2" />
+                <line x1="120" y1="361" x2="290" y2="361" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.72" />
+                <line x1="440" y1="369" x2="660" y2="369" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.68" />
+
+                <!-- Axis Labels -->
+                <text x="20" y="190" transform="rotate(-90 20 190)" text-anchor="middle" class="svg-axis-title">HEIGHT (cm)</text>
+                <text x="430" y="424" text-anchor="middle" class="svg-axis-title">HORIZONTAL JUMP LENGTH ALONG ICE (m)</text>
+
+                <!-- Full Projected Arc (dashed remainder) -->
+                <path id="svgProjectedFill" d="" fill="url(#projectedFillGrad)" />
+                <path id="svgProjectedPath" d="" fill="none" stroke="#6185B4" stroke-width="2.2" stroke-dasharray="6 5" stroke-opacity="0.65" />
+
+                <!-- Broadcast Ice-Scope Curtain (from Takeoff up to active skater x-position) -->
+                <path id="svgCurtainFill" d="" fill="url(#curtainGrad)" />
+                <g id="svgCurtainTicks"></g>
+                <path id="svgCurtainRidge" d="" fill="none" stroke="url(#ridgeStrokeGrad)" stroke-width="3.5" stroke-linecap="round" />
+                <line id="svgCurtainDropLine" x1="0" y1="0" x2="0" y2="0" stroke="#7C3AED" stroke-width="2" stroke-opacity="0.75" />
+
+                <!-- Stroboscope Ghost Skaters Layer -->
+                <g id="svgStrobeLayer"></g>
+
+                <!-- Height & Length Dimension Guides Layer -->
+                <g id="svgGuidesLayer"></g>
+
+                <!-- Ice Shadow under active skater -->
+                <ellipse id="svgSkaterShadow" cx="350" cy="350" rx="22" ry="5" fill="#1E3A5F" opacity="0.20" />
+
+                <!-- Active Skater Silhouette (8-pose sequence, blade edge anchored directly to curve) -->
+                <g id="svgSkaterGroup" filter="url(#skaterGlow)">
+                  <image id="svgSkaterImg" href="assets/pose-5.png" x="0" y="0" width="52" height="148" preserveAspectRatio="xMidYMid meet" />
+                </g>
+
+                <!-- Blade Contact Point Indicator on Curve -->
+                <circle id="svgBladeContactDot" cx="350" cy="230" r="3.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5" />
+
+                <!-- Takeoff & Landing Markers Layer -->
+                <g id="svgMarkersLayer"></g>
+              </svg>
+            </div>
+
+            <!-- Live Physics Telemetry Strip -->
+            <div class="telemetry-strip">
+              <div class="telemetry-item">
+                <span class="tele-label">AIR TIME (HANG)</span>
+                <span class="tele-val" id="teleAirTime">0.74 s</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="tele-label">HORIZONTAL SPEED</span>
+                <span class="tele-val" id="teleHorizSpeed">4.50 m/s</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="tele-label">VERTICAL TAKEOFF</span>
+                <span class="tele-val" id="teleVertSpeed">3.65 m/s</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="tele-label">TAKEOFF ANGLE</span>
+                <span class="tele-val" id="teleAngle">39.0°</span>
+              </div>
+              <div class="telemetry-item accent">
+                <span class="tele-label">AVG ROTATION SPEED</span>
+                <span class="tele-val" id="teleRpm">5.37 rev/s</span>
+                <span class="tele-sub" id="teleRpmNote">4.0 revs · 322 RPM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Companion Bottom Card: Ice Blade Entry Pattern & Technique Breakdown -->
+          <div class="ice-pattern-card surface-card">
+            <div class="ice-pattern-visual">
+              <span class="mini-eyebrow">TOP-DOWN ICE TRACE (CCW SKATER)</span>
+              <svg id="iceTrackSvg" viewBox="0 0 360 150" class="ice-track-svg" role="img" aria-label="Top-down blade trace on ice">
+                <rect x="2" y="2" width="356" height="146" rx="10" fill="#F2F8FD" stroke="#D5E6F5" stroke-width="1.5" />
+                <line x1="20" y1="75" x2="340" y2="75" stroke="#D7E7F5" stroke-dasharray="4 4" />
+                <g id="iceTrackContent"></g>
+              </svg>
+            </div>
+            <div class="ice-pattern-details">
+              <div class="detail-badges">
+                <span class="detail-pill" id="diagTakeoffEdge">Takeoff: Left Back Inside (LBI) + R Toe Pick</span>
+                <span class="detail-pill landing" id="diagLandingEdge">Landing: Right Back Outside (RBO)</span>
+              </div>
+              <p class="diag-description" id="diagDescription"></p>
+              <div class="diag-tip-box" id="diagTipBox"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: ISU SCORING SYSTEM, GOE & ABOUT AXIS / PVA            -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="panel-scoring" role="tabpanel" aria-labelledby="tab-scoring">
+      <div class="scoring-header">
+        <h1 class="page-title">ISU Judging System &amp; About Axis by PVA</h1>
+        <p class="page-subtitle">How Axis calculates official Technical Element Scores (TES), Program Components (PCS), and Grade of Execution (GOE) — built on PVA&rsquo;s pillars of Purpose, Vision, and Action.</p>
+      </div>
+
+      <!-- Axis & PVA Brand Story Banner -->
+      <div class="surface-card brand-story-card">
+        <div class="story-logo-col">
+          <div class="story-logo-frame">
+            <img src="assets/pva-logo-blue.png" alt="PVA Logo" />
+          </div>
+          <span class="story-pva-label">PVA · PURPOSE · VISION · ACTION</span>
+        </div>
+        <div class="story-body">
+          <span class="info-kicker">OUR SKATE BRAND</span>
+          <h2 class="story-title">Axis — <em>&ldquo;We don&rsquo;t excel, we axel.&rdquo;</em></h2>
+          <p><strong>Axis</strong> is the flagship figure skating brand engineered by <strong>PVA</strong>. Built around three guiding principles — <strong>Purpose</strong> in every edge, <strong>Vision</strong> in every trajectory, and <strong>Action</strong> on the ice — Axis combines precision skate craftsmanship with modern scoring &amp; biomechanics tools for skaters, coaches, and fans.</p>
+          <div class="pva-pillars-row">
+            <div class="pva-pillar">
+              <span class="pillar-letter">P</span>
+              <div><strong>Purpose</strong><small>Intentional technique &amp; clean edges</small></div>
+            </div>
+            <div class="pva-pillar">
+              <span class="pillar-letter">V</span>
+              <div><strong>Vision</strong><small>Data-driven jump height &amp; trajectory</small></div>
+            </div>
+            <div class="pva-pillar">
+              <span class="pillar-letter">A</span>
+              <div><strong>Action</strong><small>Confident execution under competition lights</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scoring-grid">
+        <article class="surface-card info-card">
+          <span class="info-kicker">TOTAL SEGMENT SCORE</span>
+          <h2>TES + PCS − Deductions</h2>
+          <p>Every figure skating performance is scored by combining two halves: the <strong>Technical Element Score (TES)</strong> judged element-by-element using the Scale of Values, and the <strong>Program Component Score (PCS)</strong> evaluating artistry and skating quality.</p>
+          <div class="formula-box">
+            <code>Element Score = Base Value × (1.10 if 2nd half) + (GOE × 10% × BV)</code>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Base Value (BV):</strong> Determined by the Technical Panel based on element type, rotations, or spin/step Level (B, 1–4).</li>
+            <li><strong>Second Half Bonus (x):</strong> Jumps executed in the second half of a program receive a <strong>+10% BV</strong> bonus (last 1 jump in Short Program, last 3 jumps in Free Skate).</li>
+            <li><strong>Trimmed Mean GOE:</strong> The highest and lowest judge marks from the 9-judge panel are dropped; the remaining 7 are averaged.</li>
+          </ul>
+        </article>
+
+        <article class="surface-card info-card">
+          <span class="info-kicker">PROGRAM COMPONENTS (PCS)</span>
+          <h2>3 Official Component Pillars</h2>
+          <p>Each component is marked from <strong>0.25 to 10.00</strong> in 0.25 increments, then multiplied by the discipline factor:</p>
+          <div class="pcs-pillars">
+            <div class="pcs-item">
+              <div class="pcs-badge">CO</div>
+              <div>
+                <strong>Composition</strong>
+                <p>Ice coverage, pattern, choreography, unity, and spatial awareness.</p>
+              </div>
+            </div>
+            <div class="pcs-item">
+              <div class="pcs-badge">PR</div>
+              <div>
+                <strong>Presentation</strong>
+                <p>Expressiveness, projection, musicality, and emotional connection.</p>
+              </div>
+            </div>
+            <div class="pcs-item">
+              <div class="pcs-badge">SS</div>
+              <div>
+                <strong>Skating Skills</strong>
+                <p>Edge clarity, flow, power, effortless speed, and multidirectional control.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-card info-card full-span">
+          <div class="card-split-head">
+            <div>
+              <span class="info-kicker">TECHNICAL PANEL SYMBOLS</span>
+              <h2>Common Jump &amp; Rotation Calls</h2>
+            </div>
+            <button type="button" class="btn-secondary" id="btnTryCallsInCalc">Test Calls in Calculator →</button>
+          </div>
+          <div class="calls-grid">
+            <div class="call-card">
+              <span class="call-symbol">q</span>
+              <strong>Quarter Under-Rotated</strong>
+              <p>Landing is short by exactly 90° (¼ revolution). Keeps <strong>100% BV</strong>, but judges apply a mandatory GOE reduction.</p>
+            </div>
+            <div class="call-card">
+              <span class="call-symbol warn">&lt;</span>
+              <strong>Under-Rotated</strong>
+              <p>Missing more than ¼ but less than ½ revolution. Receives <strong>80% of Base Value</strong> and reduced GOE.</p>
+            </div>
+            <div class="call-card">
+              <span class="call-symbol danger">&lt;&lt;</span>
+              <strong>Downgraded</strong>
+              <p>Missing ½ revolution (180°) or more. Scored with the <strong>Base Value of the lower rotation</strong> (e.g., 3A&lt;&lt; = 2A BV).</p>
+            </div>
+            <div class="call-card">
+              <span class="call-symbol">!</span>
+              <strong>Unclear Edge</strong>
+              <p>Takeoff edge on a Lutz or Flip is flat/unclear. Retains <strong>100% BV</strong> with a minor GOE deduction.</p>
+            </div>
+            <div class="call-card">
+              <span class="call-symbol danger">e</span>
+              <strong>Wrong Edge (Flutz / Lip)</strong>
+              <p>Severe wrong takeoff edge (inside on Lutz, outside on Flip). Receives <strong>80% BV</strong> and final GOE must be negative.</p>
+            </div>
+            <div class="call-card">
+              <span class="call-symbol bonus">x</span>
+              <strong>Second Half Bonus</strong>
+              <p>Eligible jump elements completed in the second half of the program earn <strong>+10% BV</strong> (GOE still scales off original BV).</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-card info-card full-span">
+          <span class="info-kicker">GRADE OF EXECUTION (GOE)</span>
+          <h2>Positive Bullets (+1 to +5) for Jump Elements</h2>
+          <div class="bullets-grid">
+            <div class="bullet-box"><span class="bullet-num">1</span><span>Very good height and very good length (of all jumps in combo)</span></div>
+            <div class="bullet-box"><span class="bullet-num">2</span><span>Good take-off and landing</span></div>
+            <div class="bullet-box"><span class="bullet-num">3</span><span>Effortless throughout (including rhythm in jump combination)</span></div>
+            <div class="bullet-box"><span class="bullet-num">4</span><span>Steps before the jump, unexpected or creative entry</span></div>
+            <div class="bullet-box"><span class="bullet-num">5</span><span>Very good body position from take-off to landing</span></div>
+            <div class="bullet-box"><span class="bullet-num">6</span><span>Element matches the music</span></div>
+          </div>
+          <p class="bullets-footnote">To earn <strong>+4 or +5 GOE</strong>, a skater must achieve all three primary bullets (Height &amp; Length, Take-off &amp; Landing, Effortless throughout) plus 1–2 additional bullets.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="assets/pva-logo-blue.png" alt="PVA Logo" />
+        </div>
+        <div>
+          <strong>AXIS</strong> by <strong>PVA</strong> <span class="footer-pva-sub">(Purpose · Vision · Action)</span>
+          <div class="footer-motto">&ldquo;We don&rsquo;t excel, we axel.&rdquo;</div>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>ISU Scale of Values Reference</span>
+        <span class="dot-sep">•</span>
+        <span>Ice-Scope Jump Diagrams</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
